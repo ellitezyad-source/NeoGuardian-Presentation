@@ -256,7 +256,7 @@ export function incubator() {
   const ad = part('adapter', [-2, 0.6, 0]); const a1 = adapter(); a1.position.set(-3.3, 0, 0.9); a1.rotation.y = 0.5; ad.add(a1); wire(ad, [[-2.2, 0.1, 1.1], [-2.12, 0.6, 0.6], [-2.1, 3.0, 0.2], [-1.9, 4.05, 0.15], [-0.9, 4.1, 0.2]], 'black', 0.03);
 
   // warm air: enters from the chamber, rises, crosses and leaves through the holes
-  const N = 170, air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffb066', transparent: true, opacity: 0.75, depthWrite: false, toneMapped: false }), N);
+  const N = 240, air = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffb066', transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false }), N);
   air.frustumCulled = false; air.renderOrder = 2; root.add(air); air.visible = false;
   const path = new THREE.CatmullRomCurve3([V(-1.6, 0.6, 0), V(-1.6, 1.8, 0), V(-1.55, 3.3, 0), V(-0.9, 3.5, 0), V(0.4, 3.1, 0), V(1.3, 2.2, 0), V(0.9, 1.5, 0), V(-0.2, 1.7, 0), V(0.5, 2.7, 0), V(2.1, 3.05, 0)]);
   const seeds = Array.from({ length: N }, () => [rnd(), (rnd() - 0.5) * 1.9, (rnd() - 0.5) * 0.4]);

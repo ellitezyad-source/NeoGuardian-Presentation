@@ -129,7 +129,7 @@ const labels = [];
 const spot = new THREE.Vector3();
 export function label(parent, text, at = [0, 0, 0], cls = '') {
   const el = document.createElement('div');
-  el.className = `tag ${cls}`; el.innerHTML = text; labelBox.append(el);
+  el.className = `tag ${cls}`; el.innerHTML = `<span>${text}</span>`; labelBox.append(el);
   const anchor = new THREE.Object3D(); anchor.position.set(...at); parent.add(anchor);
   const item = { el, anchor, show: false };
   labels.push(item);

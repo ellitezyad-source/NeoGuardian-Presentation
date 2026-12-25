@@ -146,7 +146,7 @@ let odd = 0;
 
 function frame(ms) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
+  const dt = clamp((ms - last) / 1000, 0, 0.05); last = ms;
   if (!renderer || (state.paused && !state.dirty)) return;
   state.dirty = false;
   state.t += dt; state.frames++;

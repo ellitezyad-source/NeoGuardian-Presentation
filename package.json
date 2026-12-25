@@ -4,7 +4,7 @@
   "private": true,
   "description": "Interactive exhibition presentation for NeoGuardian, group 12324",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.js",
+    "bundle": "esbuild src/main.js --bundle --minify --format=iife --target=es2020 --outfile=app.js",
     "watch": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --watch"
   },
   "devDependencies": { "esbuild": "^0.25.0", "three": "0.187.0" }

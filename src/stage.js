@@ -80,7 +80,7 @@ if (renderer) {
 }
 
 // ---------- Camera: each slide asks for a view, and the camera glides there ----------
-const DEFAULT = { x: 0, y: 1.7, z: 0, dist: 15, yaw: 0.45, pitch: 0.24, light: 0.35, warm: 0, spin: 0, side: 0.2 };
+const DEFAULT = { x: 0, y: 1.7, z: 0, dist: 15, yaw: 0.45, pitch: 0.24, light: 0.35, warm: 0, spin: 0, side: 0.2, far: 1 };
 const goal = { ...DEFAULT };
 const now = { ...DEFAULT };
 let from = { ...DEFAULT };
@@ -102,9 +102,10 @@ export function view(v = {}, seconds = 1.4) {
 }
 
 export const state = { paused: false, dirty: true, t: 0, frames: 0 };
+const labels = [];
 let size = { w: 1, h: 1, tall: false };
 export function resize() {
-  state.dirty = true;
+  state.dirty = true; for (const l of labels) l.w = undefined;
   size = { w: innerWidth, h: innerHeight, tall: innerWidth / innerHeight < 0.95 };
   document.body.classList.toggle('tall', size.tall);
   camera.aspect = size.w / size.h;
@@ -125,7 +126,6 @@ canvas.addEventListener('pointerup', release); canvas.addEventListener('pointerc
 
 // ---------- Labels: page text pinned to points in the 3D scene ----------
 const labelBox = document.getElementById('labels');
-const labels = [];
 const spot = new THREE.Vector3();
 export function label(parent, text, at = [0, 0, 0], cls = '') {
   const el = document.createElement('div');
@@ -159,7 +159,7 @@ function frame(ms) {
   if (!calm && !drag.on) turned += now.spin * dt * 0.12;
   const yaw = now.yaw + turned + drag.yaw + sway;
   const pitch = clamp(now.pitch + drag.pitch, -0.05, 1.35);
-  const dist = now.dist * (size.tall ? 1.45 : clamp(1.78 / camera.aspect, 1, 1.35));
+  const dist = now.dist * (size.tall ? 1.45 * now.far : clamp(1.78 / camera.aspect, 1, 1.35));
   camera.position.set(now.x + Math.sin(yaw) * Math.cos(pitch) * dist, now.y + Math.sin(pitch) * dist, now.z + Math.cos(yaw) * Math.cos(pitch) * dist);
   camera.lookAt(now.x, now.y, now.z);
   // slide the picture sideways so the model sits beside the text, not under it
@@ -178,7 +178,7 @@ function frame(ms) {
     if (on) {
       l.anchor.getWorldPosition(spot).project(camera);
       on = spot.z < 1;
-      if (on) l.el.style.transform = `translate(${((spot.x + 1) / 2 * size.w).toFixed(1)}px, ${((1 - spot.y) / 2 * size.h).toFixed(1)}px)`;
+      if (on) { const x = (spot.x + 1) / 2 * size.w; l.w ??= l.el.firstChild.offsetWidth; const flip = x + l.w + 20 > size.w; if (flip !== l.flip) { l.flip = flip; l.el.classList.toggle('flip', flip); } l.el.style.transform = `translate(${x.toFixed(1)}px, ${((1 - spot.y) / 2 * size.h).toFixed(1)}px)`; }
     }
     if (l.on !== on) { l.on = on; l.el.classList.toggle('on', on); }
   }

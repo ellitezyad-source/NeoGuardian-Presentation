@@ -16,6 +16,7 @@ It also works on any web host, such as GitHub Pages or Vercel, with no build ste
 | Left arrow, Page Up | Back |
 | Space | Next, or play and pause the film and the tests |
 | M | Menu with all the parts |
+| 1 to 5 | Change the tab, on the pages that have tabs |
 | F | Full screen |
 | Home, End | First and last slide |
 

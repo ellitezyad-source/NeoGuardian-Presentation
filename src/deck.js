@@ -28,13 +28,14 @@ function build() {
   });
   bar.innerHTML = secs.map((n) => `<button data-sec="${n}" title="${n}" aria-label="Go to ${n}"><i></i></button>`).join('');
   $('#menu .grid').innerHTML = secs.map((n, k) => { const l = slides.filter((s) => s.sec === n); return `<button data-sec="${n}"><b>${k + 1}</b><span>${n}</span><small>${l.length} ${l.length > 1 ? 'slides' : 'slide'}</small></button>`; }).join('');
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-sec]'); if (b) { go(slides.findIndex((s) => s.sec === b.dataset.sec)); toggleMenu(false); } const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button[data-sec]'); if (b) { go(slides.findIndex((s) => s.sec === b.dataset.sec)); toggleMenu(false); } const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
 }
 function paintSteps(s) {
   for (const e of $$('[data-step]', s.el)) e.classList.toggle('on', step >= +e.dataset.step);
   for (const e of $$('[data-only]', s.el)) { const on = e.dataset.only.split(',').some((n) => +n === step); e.classList.toggle('on', on); e.inert = !on; }
 }
 export function go(to, toStep = 0) {
+  if (typeof to === 'string') to = slides.findIndex((s) => s.id === to);
   if (typeof to === 'string') to = slides.findIndex((s) => s.id === to);
   to = clamp(to, 0, slides.length - 1); const s = slides[to], old = slides[at]; toStep = clamp(toStep, 0, s.steps);
   const moved = to !== at, back = to < at; step = toStep;

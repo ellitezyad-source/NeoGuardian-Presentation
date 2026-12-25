@@ -84,9 +84,7 @@ function crowd(cols, rows, gap, geo, base, hot, size) {
   return api;
 }
 const swaddle = () => { const s = new THREE.CapsuleGeometry(0.55, 0.75, 4, 12); s.rotateX(Math.PI / 2); s.scale(1, 0.75, 1); return s; };
-const drop = () => new THREE.LatheGeometry(Array.from({ length: 25 }, (_, i) => { const a = Math.PI * (1 - i / 24); return new THREE.Vector2(Math.max(0, 1.15 * Math.sin(a) * Math.sin(a / 2) ** 1.6), 1.25 * Math.cos(a) + 0.25); }), 24);
 makers.babies = () => crowd(40, 25, 0.24, swaddle(), '#dcebfb', '#f0382c', 0.13);
-makers.blood = () => crowd(10, 10, 0.78, drop(), '#c3182b', '#f8cfc4', 0.25);
 
 // ---------- Prior solutions (simplified shapes, not exact copies) ----------
 const glass = () => { const m = M.pvc.clone(); m.opacity = 0.26; return m; };

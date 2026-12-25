@@ -9,9 +9,10 @@ export const slide = (s) => slides.push({ steps: 0, layout: 'side', ...s });
 export const panel = (title, body, cls = '') => `<div class="panel ${cls}"><h2 class="pill">${title}</h2><div class="in">${body}</div></div>`;
 
 // Set the 3D stage in one line: which incubator parts, which extra scene, which camera view.
-export function stage({ parts = [], scene = [], labels = false, heat = 0, air = 0, cry = 0, display = '37.4', cam = {}, time } = {}) {
+export function stage({ parts = [], scene = [], labels = false, heat = 0, air = 0, cry = 0, display = '37.4', place = {}, cam = {}, time } = {}) {
   inc.show(parts); Object.assign(inc, { heat, air, cry }); inc.display.show(display);
   const list = [].concat(scene); only(...list); hideLabels();
+  for (const n of list) { const { g, entry } = prop(n), [x, z] = place[n] || [0, 0]; g.position.x = entry.home.x + x; g.position.z = entry.home.z + z; }
   if (labels) for (const n of list) for (const l of prop(n).labels || []) l.show = true;
   view(cam, time);
 }
@@ -87,6 +88,7 @@ export function run() {
     if (k === ' ' && slides[at].space) { if (tag !== 'BUTTON') { e.preventDefault(); slides[at].space(); } return; }
     if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(k) || (k === ' ' && tag !== 'BUTTON' && tag !== 'SUMMARY')) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (/^[1-9]$/.test(k)) $$('.tabs .btn', slides[at].el)[k - 1]?.click();
     else if (k === 'Home') go(0); else if (k === 'End') go(slides.length - 1);
     else if (k === 'f' || k === 'F') full(); else if (k === 'm' || k === 'M') toggleMenu();
   });

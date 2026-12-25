@@ -66,7 +66,7 @@ export const playerHTML = '<div class="player"><button class="play" aria-label="
 export function player(el, seconds, draw) {
   const p = { t: 0, on: false, seconds }; const b = $('.play', el), r = $('.player input', el);
   const icon = () => { b.textContent = p.on ? '❚❚' : '▶'; b.setAttribute('aria-label', p.on ? 'Pause' : 'Play'); };
-  const paint = () => { r.value = p.t / seconds * 1000; draw(p.t, p.t / seconds); };
+  const paint = () => { r.value = p.t / seconds * 1000; r.style.setProperty('--fill', p.t / seconds * 100 + '%'); draw(p.t, p.t / seconds); };
   p.play = () => { if (p.t >= seconds) p.t = 0; p.on = true; icon(); }; p.pause = () => { p.on = false; icon(); }; p.reset = () => { p.t = 0; paint(); };
   p.end = () => { p.t = seconds; p.pause(); paint(); };
   p.tick = (dt) => { if (p.on) { p.t += dt; if (p.t >= seconds) { p.t = seconds; p.pause(); } } paint(); };

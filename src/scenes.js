@@ -160,14 +160,14 @@ makers.bench = () => {
   const pack = soft(g, 0.42, 0.3, 0.1, 0.04, glow('#f5c04a', 0.5), 0, 0, 0), curve = new THREE.CatmullRomCurve3([V(0.5, 1.2, -0.7), V(1.8, 3.6, 0.2), V(3.6, 3.7, 1), V(5.1, 1.2, 1.2)]);
   sp.position.set(-0.2, 0, 4.9); sp.rotation.y = Math.PI; r.g.position.set(-0.2, 0.9, 4.4); r.g.rotation.y = Math.PI / 2;
   const tape = add(g, new THREE.PlaneGeometry(0.34, 3.0), lit('#ffffff', { map: ruler(3) }), 0.75, 0.02, 3.0, false); tape.rotation.x = -Math.PI / 2;
-  const l = [label(g, 'Speaker, 30 cm away', [-0.2, 1.75, 4.9]), label(g, 'Laptop runs the AI', [5.2, 2.2, 1.0])];
+  const l = [label(g, 'Speaker, 30 cm away', [-0.2, 1.75, 4.9]), label(g, 'Laptop', [5.0, 2.3, 1.0])];
   let shown = ''; return { g, labels: l, pack(u) { pack.visible = u > 0 && u < 1; if (pack.visible) curve.getPoint(u, pack.position); }, sound(t, on) { r.set(t, 2.6, on); }, screen(key, fn) { if (key !== shown) { shown = key; lap.draw(fn); } }, page };
 };
 function ruler(units) { return drawn(64, 100 * units, (c, w, h) => { c.fillStyle = '#f5c04a'; c.fillRect(0, 0, w, h); c.fillStyle = '#0a1430'; for (let i = 0; i <= units * 10; i++) { const y = h - i * 10; c.fillRect(0, y - 1, i % 10 ? 18 : 40, i % 10 ? 1.5 : 3); if (i % 10 === 0 && i) { c.save(); c.translate(52, y + 14); c.rotate(-Math.PI / 2); c.font = '700 17px sans-serif'; c.fillText(i, 0, 0); c.restore(); } } }); }
 makers.range = () => {
   const g = new THREE.Group(); const t1 = add(g, new THREE.PlaneGeometry(0.8, 13), lit('#ffffff', { map: ruler(13) }), 0, 0.02, 0.9, false); t1.rotation.set(-Math.PI / 2, 0, -Math.PI / 2);
   const m = K.mic(); m.scale.setScalar(2.4); m.rotation.z = -Math.PI / 2 + 0.25; m.position.set(-6.7, 0.75, 0); g.add(m); box(g, 0.5, 0.18, 0.9, M.white, -6.8, 0.09, 0); rod(g, 0.03, 0.03, 0.55, M.steel, -6.85, 0.35, 0);
-  const sp = speaker(); sp.rotation.y = -Math.PI / 2; g.add(sp); const r = rings('#f5c04a', 6); g.add(r.g); r.g.rotation.y = Math.PI; const l = [label(g, 'Microphone', [-6.7, 1.7, 0]), label(sp, 'Crying sound', [0, 1.35, 0])];
+  const sp = speaker(); sp.rotation.y = -Math.PI / 2; g.add(sp); const r = rings('#f5c04a', 6); g.add(r.g); r.g.rotation.y = Math.PI; const l = [label(g, 'Microphone', [-6.7, 1.7, 0]), label(sp, 'Cry', [0, 1.35, 0])];
   return { g, labels: l, set(cm, t, on = 1) { const x = -6.5 + cm / 10; sp.position.x = x + 0.35; r.g.position.set(x, 0.6, 0); r.set(t, cm / 10 + 0.2, on); } };
 };
 

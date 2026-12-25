@@ -40,58 +40,49 @@ slide({ id: 'challenges', sec: 'Grand challenges', layout: 'wide', steps: 1, htm
 
 const born = 16;      // seconds between births in Egypt (CAPMAS, May 2026)
 let opened = 0;
-slide({ id: 'people', sec: 'Grand challenges', steps: 1, html: panel('A fast-growing country', `<div class="swap"><div data-only="0">
+slide({ id: 'people', sec: 'Grand challenges', steps: 1, html: panel('Why newborns?', `<div class="swap"><div data-only="0">
     <div class="num"><span data-count="109.5">0</span> <small>million people</small></div><p>live in Egypt (September 2026). About 95% of them live on only 5% of the land, close to the Nile.</p>
     <div class="box row"><div class="cradle" aria-hidden="true">${I('<g class="a-sway"><path d="M8 24h32c0 9-6 14-16 14S8 33 8 24z" fill="#2E5FA8"/><path d="M27 24c0-9 5-14 13-14v14z" fill="#6E97CC"/><circle cx="17" cy="20" r="5" fill="#FFE3C4"/></g><path d="M9 43c8-4 22-4 30 0" stroke="#0A1430" stroke-width="3"/>')}</div><p class="grow">A baby is born in Egypt every <b>16 seconds</b>.<br>Since you opened this page: <b class="babies">0</b></p></div></div>
-  <div data-only="1"><h3 class="big">But care is not equal everywhere</h3><p class="lead">The biggest hospitals are in the big cities. Families far away have fewer choices.</p><p>A baby who comes early cannot wait for a long road. Small hospitals need incubators that are <b>cheap</b> and <b>easy to build</b>.</p><p class="small">The tall lights show the idea of big and small centres. They are not measured numbers.</p></div></div>
-  <p class="small">Sources: CAPMAS 2026; CIA World Factbook.</p>`),
-  enter() { opened = performance.now(); stage({ scene: 'egypt', cam: { x: 0, y: 0.2, z: 0.4, dist: 16.5, pitch: 0.92, yaw: 0.1, side: 0.21, light: 0.5 } }); const e = prop('egypt'); e.people = 0; setTimeout(() => { e.people = 1; }, 350); },
-  step(n) { prop('egypt').care = n; }, tick(dt, t, el) { const s = Math.floor((performance.now() - opened) / 1000 / born); const b = $('.babies', el); if (b.textContent !== '' + s) b.textContent = s; } });
+  <div data-only="1"><div class="num hot">14 <small>of every 1,000</small></div><p class="lead">newborns in Egypt die in their <b>first month</b>. Every small shape is one baby.</p><p>A baby who is born early cannot keep warm alone, and cannot say what is wrong. Small hospitals need care they can pay for.</p><div class="box"><p>Our question: can one cheap incubator keep a baby warm <b>and</b> understand the cry?</p></div></div></div>
+  <p class="small">Sources: CAPMAS 2026; CIA World Factbook; UNICEF 2024.</p>`),
+  enter() { opened = performance.now(); prop('babies').count = 0; const e = prop('egypt'); e.people = 0; setTimeout(() => { e.people = 1; }, 350); },
+  step(n) { if (n) { stage({ scene: 'babies', cam: { y: 0, z: 0.3, dist: 20, pitch: 0.7, yaw: 0.18, side: 0.21, light: 0.25 } }); setTimeout(() => { prop('babies').count = 14; }, 500); } else stage({ scene: 'egypt', cam: { x: 0, y: 0.2, z: 0.4, dist: 16.5, pitch: 0.92, yaw: 0.1, side: 0.21, light: 0.5 } }); },
+  tick(dt, t, el) { const s = Math.floor((performance.now() - opened) / 1000 / born); const b = $('.babies', el); if (b.textContent !== '' + s) b.textContent = s; } });
 
-slide({ id: 'newborns', sec: 'Grand challenges', steps: 1, html: panel('Babies we lose', `<p class="lead">Every small shape is one baby. Here are <b>1,000</b> babies born in Egypt.</p><div class="row top"><div class="box grow"><div class="num hot">14</div><p>of 1,000 die in their <b>first month</b></p></div><div class="box grow" data-step="1"><div class="num hot">22</div><p>of 1,000 die <b>before age five</b></p></div></div><p>Most of these early deaths happen when a baby is born too soon, too small or sick. Warm, close care saves many of them.</p><p class="small">About 14 and 22 per 1,000 live births, Egypt, 2024. In the whole world, 2.3 million newborns died in 2024 (UNICEF).</p>`),
-  enter() { prop('babies').count = 0; stage({ scene: 'babies', cam: { y: 0, z: 0.3, dist: 20, pitch: 0.7, yaw: 0.18, side: 0.21, light: 0.25 } }); }, step(n) { setTimeout(() => { prop('babies').count = n ? 22 : 14; }, 500); } });
-
-slide({ id: 'anemia', sec: 'Grand challenges', steps: 1, html: panel('Children getting weaker', `<p class="lead">Anemia means the blood cannot carry enough oxygen. Here are <b>100</b> children from 6 months to 5 years old.</p><div class="row top"><div class="box grow"><div class="num">27%</div><p>had anemia in <b>2014</b></p></div><div class="box grow" data-step="1"><div class="num hot">43%</div><p>had anemia in <b>2021</b></p></div></div><p data-step="1">The number is going up. A weak start makes every other illness harder, so babies need better care from the first day.</p><p class="small">Exact values: 27.2% and 43%. Pale drops are the children with anemia.</p>`),
-  enter() { prop('blood').count = 0; stage({ scene: 'blood', cam: { y: 0.2, dist: 17, pitch: 0.62, yaw: 0.35, side: 0.21, light: 0.3, warm: 0.15 } }); }, step(n) { setTimeout(() => { prop('blood').count = n ? 43 : 27; }, 450); } });
-
-slide({ id: 'need', sec: 'Grand challenges', html: panel('What a baby needs', `<p class="lead">A baby who is born early cannot keep warm alone, and cannot say what is wrong.</p><ul class="list"><li><b>Steady warmth</b>, all day and all night</li><li><b>Someone who hears every cry</b>, even when one nurse has many babies</li><li><b>A price</b> a small hospital can pay</li></ul><p>So we asked: can one cheap incubator keep a baby warm <b>and</b> understand the cry?</p>`),
-  enter() { stage({ parts: ALL, heat: 0.6, air: 0.7, cry: 1, cam: { dist: 13.5, yaw: 0.35, pitch: 0.28, y: 1.8, light: 0.45, warm: 0.3 } }); } });
-
-// ---------- 3. Prior solutions ----------
-slide({ id: 'prior-1', sec: 'Prior solutions', steps: 2, layout: 'side wider', html: panel('Giraffe OmniBed Carestation', `<p class="lead">Made by GE HealthCare. It is a closed incubator and an open warmer in one machine.</p><button class="btn lift" aria-pressed="false">Lift the canopy</button>
-  <div class="box" data-step="1"><h3>What it achieved</h3><ul class="list"><li>Follows the baby’s temperature in steps of 0.1 °C</li><li>Controls humidity from 30% to 95%</li><li>Weighs the baby without moving them</li><li>Alarms, and a link to hospital records</li></ul></div>
-  <div class="box" data-step="2"><h3>What it did not</h3><ul class="list no"><li>Heavy: 149 kg, with service every year</li><li>Hard for small, low-income hospitals to get</li><li>Its brochure lists nothing that explains <b>why</b> a baby cries</li></ul></div><p class="small">Source: GE HealthCare brochure. The 3D shape is a simple drawing of the idea.</p>`),
-  setup(el) { const b = $('.lift', el); b.onclick = () => { const p = prop('omni'); p.lift = p.lift ? 0 : 1; b.setAttribute('aria-pressed', !!p.lift); b.textContent = p.lift ? 'Close the canopy' : 'Lift the canopy'; }; },
-  enter(el) { prop('omni').lift = 0; const b = $('.lift', el); b.setAttribute('aria-pressed', false); b.textContent = 'Lift the canopy'; stage({ scene: 'omni', labels: true, cam: { y: 2.7, dist: 16.5, yaw: 0.5, pitch: 0.16, side: 0.24, light: 0.55 } }); } });
-slide({ id: 'prior-2', sec: 'Prior solutions', steps: 2, layout: 'side wider', html: panel('Web-based incubator monitoring', `<p class="lead">A hospital team in Colombia (Aya-Parra and others, 2023) put sensors inside incubators and sent the readings to a web page.</p>
-  <div class="box" data-step="1"><h3>What it achieved</h3><ul class="list"><li>Follows temperature, humidity and noise from far away</li><li>Saves alerts with their date, hour and length</li><li>Tested in a real newborn unit: 1,989 readings</li></ul></div>
-  <div class="box" data-step="2"><h3>What it did not</h3><ul class="list no"><li>It watches the incubator. It does not warm the baby</li><li>One reading every 10 minutes in the test</li><li>It knows <b>how loud</b> the sound is, not <b>what the cry means</b></li><li>It needs the hospital’s network and server</li></ul></div><p class="small">Source: Sensors 2023, 23(12), 5719.</p>`),
-  enter() { stage({ scene: 'iot', labels: true, cam: { y: 2.5, dist: 21, yaw: 0.12, pitch: 0.16, side: 0.24, light: 0.5 } }); } });
-const Y = '<td class="yes">✓</td>', N = '<td class="no">✕</td>';
-slide({ id: 'prior-gap', sec: 'Prior solutions', layout: 'wide', steps: 1, html: panel('The gap we found', `<div class="scroll"><table class="compare"><thead><tr><th></th><th>Giraffe OmniBed</th><th>Web monitoring</th><th class="us">NeoGuardian</th></tr></thead><tbody>
-  <tr><th>Keeps the baby warm by itself</th>${Y}${N}${Y}</tr><tr><th>Controls humidity</th>${Y}<td>measures only</td>${N}</tr><tr><th>Tested in real hospitals</th>${Y}${Y}<td class="no">✕ school prototype</td></tr>
-  <tr class="new"><th>Understands how urgent a cry is</th>${N}${N}${Y}</tr><tr><th>Works without internet</th>${Y}<td>needs a network</td>${Y}</tr><tr class="new"><th>Built from low-cost local parts</th>${N}<td>sensors only</td><td class="yes">✓ 1,995 L.E.</td></tr></tbody></table></div><p class="lead center" data-step="1">They are stronger medical machines. But neither one joins <b>warmth</b>, <b>cry understanding</b> and a <b>low price</b>. That is our idea.</p>`),
-  enter() { stage({ parts: ALL, heat: 0.5, cam: { side: 0, dist: 19, light: 0.3, spin: 1 } }); }, step(n, el) { el.classList.toggle('picked', n > 0); } });
+// ---------- 3. Prior solutions: two machines beside ours ----------
+const list = (cls, l) => `<ul class="list ${cls}">${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+slide({ id: 'prior', sec: 'Prior solutions', layout: 'low', steps: 1, html: panel('Two solutions before us', `<div class="cols three">${[
+  ['Giraffe OmniBed', 'GE HealthCare', ['Controls heat and humidity', 'Used in real hospitals'], ['149 kg, hard for small hospitals to get', 'Nothing about understanding a cry']],
+  ['Web monitoring', 'Aya-Parra and others, 2023', ['Shows the incubator on a web page', 'Tested in a real newborn unit'], ['Watches, but does not warm the baby', 'Knows how loud, not how urgent']],
+  ['NeoGuardian', 'our idea', ['Warms the baby <b>and</b> understands the cry', '1,995 L.E., works without internet'], ['No humidity control', 'School prototype, not tested in hospitals']],
+].map(([n, by, yes, no], i) => `<div class="box ${i === 2 ? 'us' : ''}" ${i === 2 ? 'data-step="1"' : ''}><h3>${n}</h3><p class="small">${by}</p>${list('', yes)}${list('no', no)}</div>`).join('')}</div><p class="small center">Sources: GE HealthCare brochure; Sensors 2023, 23(12), 5719. The 3D shapes are simple drawings.</p>`),
+  step(n) { stage({ parts: n ? ALL.filter((x) => x !== 'adapter') : [], heat: 0.5, scene: ['omni', 'iot'], place: { omni: [-16.4, 0], iot: [-8.5, 0] }, cam: { x: -8.2, y: -1.1, dist: 27, far: 2.35, yaw: 0, pitch: 0.12, side: 0, light: 0.5 } }); } });
 
 // ---------- 4. Materials ----------
-const items = [
-  ['pico', 'Raspberry Pi Pico 2 W', '1 board', 1050, 'The small brain. It records the baby, makes its own Wi-Fi and shows the nurse’s page.', 'Send data', 'Move it: faster light, wider Wi-Fi.'],
-  ['mic', 'INMP441 microphone', '1 module', 250, 'The ear. It turns the cry into digital numbers, so no noise is added on the wire.', 'Cry loudness', 'Louder cry, stronger waves.'],
-  ['w1209', 'W1209 thermostat', '1 module', 75, 'It reads the temperature with a small probe and switches the heater on and off by itself.', 'Air temperature', 'On below 36.9 °C, off at 37.9 °C. Watch the red light.'],
-  ['ptc', 'PTC heater', '1 piece, 12 V', 145, 'It warms the air. When it gets hot its resistance goes up, so it limits its own heat.', 'Heat', 'Warm air goes up around it.'],
-  ['power', 'Power adapter', '1 piece', 100, 'It changes the wall electricity to a safe 12 volts for the whole project.', 'Current', 'More current, more moving charge.'],
-  ['board', 'Breadboard', '1 board', 45, 'It holds the Pico and the microphone and joins them without soldering.', 'Look inside', 'Red and blue: power lines. Yellow: joined holes.'],
-  ['jumpers', 'Jumper wires', '25 pieces', 20, 'They carry power and signals between the parts.', 'Plug them in', 'One by one, into place.'],
-  ['blanket', 'Padded baby blanket', '1.2 m²', 70, 'The soft blue quilt under the doll. Folded in layers, it works as the mattress and keeps heat from leaving through the wood.', 'Press', 'It gets flat, then springs back.'],
-  ['wood', 'Recycled wood', '2 planks', 0, 'Old wood became the base, the columns and the top beams. It cost nothing.', 'Lift the pieces', 'Base planks, beam and screws.'],
-  ['pvc', 'Clear PVC sheet', '1.5 m²', 240, 'The clear walls. They keep the warm air in and let the nurse see the baby.', 'Unroll', 'You can still see through it.'],
-];
-slide({ id: 'materials', sec: 'Materials', html: panel('Our materials', `<p class="lead">Ten simple parts make the whole incubator.</p><div class="num"><span data-count="1995">0</span> <small>L.E. in total</small></div><p>The wood is recycled. The electronics, the blanket and the PVC came from normal shops.</p><p>Drag the incubator to turn it. Press next to meet every part.</p>`),
+const items = {
+  pico: ['Raspberry Pi Pico 2 W', 1050, 'The brain. It records the baby and sends the sound.', 'Send data'],
+  mic: ['INMP441 microphone', 250, 'The ear. It turns the cry into digital numbers.', 'Cry loudness'],
+  w1209: ['W1209 thermostat', 75, 'It reads the temperature and switches the heater on and off.', 'Air temperature'],
+  ptc: ['PTC heater', 145, 'It warms the air. When it gets hot, it limits its own heat.', 'Heat'],
+  power: ['Power adapter', 100, 'gives a safe 12 volts'],
+  board: ['Breadboard', 45, 'joins the parts without soldering'],
+  jumpers: ['Jumper wires', 20, 'carry power and signals'],
+  blanket: ['Padded baby blanket', 70, 'the mattress; it keeps the heat in'],
+  wood: ['Recycled wood', 0, 'the base, columns and beams'],
+  pvc: ['Clear PVC sheet', 240, 'the walls; the nurse can see the baby'],
+};
+const price = (n) => (n ? n.toLocaleString('en-US') + ' L.E.' : 'Free');
+slide({ id: 'materials', sec: 'Materials', html: panel('Our materials', `<p class="lead">Ten simple parts make the whole incubator.</p><div class="num"><span data-count="1995">0</span> <small>L.E. in total</small></div><p>The wood is recycled. The electronics, the blanket and the PVC came from normal shops.</p><p>Drag the incubator to turn it.</p>`),
   enter() { stage({ parts: ALL, heat: 0.4, cam: { dist: 13.2, yaw: 0.5, pitch: 0.3, y: 1.8, spin: 1.2, light: 0.55 } }); } });
-let sum = 0;
-items.forEach(([key, name, amount, price, what, control, hint], i) => {
-  sum += price; const total = sum;
-  slide({ id: 'part-' + key, sec: 'Materials', html: panel(name, `<div class="dots" aria-hidden="true">${items.map((_, k) => `<i class="${k === i ? 'now' : k < i ? 'was' : ''}"></i>`).join('')}</div><p class="lead">${what}</p><label class="slider"><span>${control}</span><input type="range" min="0" max="100" value="55"></label><p class="small">${hint}</p><div class="box row bill"><div class="grow"><small>${amount}</small><b>${price ? price.toLocaleString('en-US') + ' L.E.' : 'Free'}</b></div><div class="grow"><small>Total so far</small><b>${total.toLocaleString('en-US')} L.E.</b></div></div>`),
-    setup(el) { $('input', el).oninput = (e) => { prop('item-' + key).k = e.target.value / 100; }; },
-    enter(el) { const s = $('input', el); s.value = 55; s.style.setProperty('--fill', '55%'); prop('item-' + key).k = 0.55; stage({ scene: 'item-' + key, cam: { y: 1.45, dist: key === 'jumpers' ? 11 : 10, yaw: 0.35, pitch: 0.3, side: 0.21, light: 0.55, spin: 0 } }); } });
-});
+const named = (key, text, at) => { const p = prop('item-' + key); p.labels ??= [label(p.g, text, at)]; };
+const pair = (id, title, keys, labels) => slide({ id, sec: 'Materials', html: panel(title, keys.map((k) => { const [n, cost, what, control] = items[k]; return `<div class="box"><div class="row"><h3 class="grow">${n}</h3><b class="cost">${price(cost)}</b></div><p>${what}</p><label class="slider"><span>${control}</span><input type="range" min="0" max="100" value="55" data-k="${k}"></label></div>`; }).join('')),
+  setup(el) { for (const i of $$('input', el)) i.addEventListener('input', () => { prop('item-' + i.dataset.k).k = i.value / 100; }); },
+  enter(el) { for (const i of $$('input', el)) { i.value = 55; i.style.setProperty('--fill', '55%'); prop('item-' + i.dataset.k).k = 0.55; } keys.forEach((k, i) => named(k, labels[i], [0, 3.3, 0]));
+    stage({ scene: keys.map((k) => 'item-' + k), labels: true, place: { ['item-' + keys[0]]: [-2.5, 0], ['item-' + keys[1]]: [2.5, 0] }, cam: { x: 0.3, y: 1.4, dist: 17.5, far: 1.3, yaw: 0.12, pitch: 0.26, side: 0.21, light: 0.55 } }); } });
+pair('part-listen', 'The brain and the ear', ['pico', 'mic'], ['Pico 2 W', 'Microphone']);
+pair('part-warm', 'The parts that warm', ['w1209', 'ptc'], ['Thermostat', 'Heater']);
+// The six small parts share one slide. They take turns on the stand until somebody taps one.
+const small = ['power', 'board', 'jumpers', 'blanket', 'wood', 'pvc'];
+slide({ id: 'part-more', sec: 'Materials', html: panel('The other six parts', `<div class="picks">${small.map((k) => { const [n, cost, what] = items[k]; return `<button class="pick6" data-k="${k}"><span><b>${n}</b><small>${what}</small></span><b class="cost">${price(cost)}</b></button>`; }).join('')}</div>`),
+  setup(el) { el.pick = (i) => { el.now = i; el.wait = 0; $$('.pick6', el).forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const k = small[i]; prop('item-' + k).k = 0.6; stage({ scene: 'item-' + k, cam: { y: 1.45, dist: 11, yaw: 0.35, pitch: 0.3, side: 0.21, light: 0.55 } }); }; $$('.pick6', el).forEach((b, i) => { b.onclick = () => { el.pick(i); el.held = true; }; }); },
+  enter(el) { el.held = calm; el.pick(0); }, tick(dt, t, el) { if (!el.held && (el.wait += dt) > 2.4) el.pick((el.now + 1) % small.length); } });

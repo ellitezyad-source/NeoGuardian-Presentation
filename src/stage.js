@@ -101,8 +101,10 @@ export function view(v = {}, seconds = 1.4) {
   clock = calm ? 1 : 0; duration = seconds; drag.used = false;
 }
 
+export const state = { paused: false, dirty: true, t: 0, frames: 0 };
 let size = { w: 1, h: 1, tall: false };
 export function resize() {
+  state.dirty = true;
   size = { w: innerWidth, h: innerHeight, tall: innerWidth / innerHeight < 0.95 };
   document.body.classList.toggle('tall', size.tall);
   camera.aspect = size.w / size.h;
@@ -139,14 +141,14 @@ const shown = (o) => { for (; o; o = o.parent) if (!o.visible) return false; ret
 // ---------- Frame loop ----------
 const ticks = new Set();
 export const onTick = (fn) => { ticks.add(fn); return () => ticks.delete(fn); };
-export const state = { paused: false, t: 0, frames: 0 };
 let last = performance.now();
 let odd = 0;
 
 function frame(ms) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
-  if (state.paused || !renderer) return;
+  if (!renderer || (state.paused && !state.dirty)) return;
+  state.dirty = false;
   state.t += dt; state.frames++;
   if (clock < 1) clock = Math.min(1, clock + dt / duration);
   const k = ease(clock);

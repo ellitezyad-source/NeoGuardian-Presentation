@@ -24,7 +24,7 @@ function build() {
   const secs = [...new Set(slides.map((s) => s.sec))];
   slides.forEach((s, i) => {
     const el = document.createElement('section'); el.className = `slide ${s.layout}`; el.id = 's-' + s.id; el.innerHTML = s.html; el.setAttribute('aria-hidden', 'true'); el.inert = true;
-    main.append(el); s.el = el; s.i = i; s.setup?.(el);
+    main.append(el); for (const r of $$('input[type=range]', el)) r.style.setProperty('--fill', (r.value - r.min) / (r.max - r.min) * 100 + '%'); s.el = el; s.i = i; s.setup?.(el);
   });
   bar.innerHTML = secs.map((n) => `<button data-sec="${n}" title="${n}" aria-label="Go to ${n}"><i></i></button>`).join('');
   $('#menu .grid').innerHTML = secs.map((n, k) => { const l = slides.filter((s) => s.sec === n); return `<button data-sec="${n}"><b>${k + 1}</b><span>${n}</span><small>${l.length} ${l.length > 1 ? 'slides' : 'slide'}</small></button>`; }).join('');
